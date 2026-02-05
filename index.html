@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লাইব্রেরি ম্যানেজমেন্ট সিস্টেম</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #43aa8b;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 10px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            direction: ltr;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* হেডার স্টাইলিং */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* প্রধান কন্টেন্ট এলাকা */
+        .main-content {
+            display: none;
+            padding: 30px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .main-content.active {
+            display: block;
+        }
+        
+        /* ড্যাশবোর্ড স্টাইলিং */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .stat-icon.books {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+        }
+        
+        .stat-icon.categories {
+            background: linear-gradient(135deg, #f72585, #7209b7);
+        }
+        
+        .stat-icon.authors {
+            background: linear-gradient(135deg, #f8961e, #f3722c);
+        }
+        
+        .stat-icon.available {
+            background: linear-gradient(135deg, #90be6d, #43aa8b);
+        }
+        
+        .stat-info h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* সেকশন হেডার */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-header h2 i {
+            color: var(--primary);
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .view-all:hover {
+            color: var(--primary-dark);
+        }
+        
+        /* বই লিস্ট স্টাইলিং */
+        .books-list {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .books-list-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .books-list-header i {
+            font-size: 1.3rem;
+        }
+        
+        .books-list-content {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .book-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--light-gray);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .book-list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .book-list-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .book-list-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+        
+        .book-list-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .book-list-author {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .book-list-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+        }
+        
+        .status-available {
+            background-color: #43aa8b;
+        }
+        
+        .status-unavailable {
+            background-color: #f72585;
+        }
+        
+        /* ইসলামিক সেকশন বিশেষ স্টাইল */
+        .islamic-section {
+            border-left: 5px solid #43aa8b;
+        }
+        
+        .islamic-section .books-list-header {
+            background: linear-gradient(135deg, #43aa8b, #2a9d8f);
+        }
+        
+        /* অন্যান্য সেকশন বিশেষ স্টাইল */
+        .other-section {
+            border-left: 5px solid #f8961e;
+        }
+        
+        .other-section .books-list-header {
+            background: linear-gradient(135deg, #f8961e, #f3722c);
+        }
+        
+        /* লেখক সমগ্র স্টাইল */
+        .author-collection {
+            border-left: 5px solid #7209b7;
+        }
+        
+        .author-collection .books-list-header {
+            background: linear-gradient(135deg, #7209b7, #560bad);
+        }
+        
+        /* বই ম্যানেজমেন্ট স্টাইলিং */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .page-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dde1e7;
+        }
+        
+        .btn-success {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #3a9d7d;
+        }
+        
+        /* ফর্ম এবং ফিল্টার স্টাইলিং */
+        .filters {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        /* ট্যাব স্টাইল */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* লেখক ও ক্যাটাগরি ম্যানেজমেন্ট */
+        .manage-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .manage-box {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .manage-box h3 {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .manage-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .manage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .manage-item:last-child {
+            border-bottom: none;
+        }
+        
+        .manage-item-name {
+            font-weight: 600;
+        }
+        
+        .manage-item-count {
+            background-color: var(--light-gray);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* সমগ্র তৈরি স্টাইল */
+        .create-collection-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .collection-preview {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .collection-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        /* বই লিস্ট স্টাইলিং (গ্রিড ভিউ) */
+        .books-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .book-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .book-cover {
+            height: 180px;
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .book-cover.islamic {
+            background: linear-gradient(135deg, #43aa8b, #2a9d8f);
+        }
+        
+        .book-cover.novel {
+            background: linear-gradient(135deg, #7209b7, #560bad);
+        }
+        
+        .book-cover.other {
+            background: linear-gradient(135deg, #f8961e, #f3722c);
+        }
+        
+        .book-info {
+            padding: 20px;
+        }
+        
+        .book-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .book-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .book-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+        }
+        
+        .book-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* ক্যাটাগরি চিপ */
+        .category-chip {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: var(--light-gray);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        /* মোডাল স্টাইলিং */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        /* ফুটার স্টাইলিং */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copyright {
+            color: var(--light-gray);
+        }
+        
+        /* টোস্ট নোটিফিকেশন */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1200;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.error {
+            background-color: var(--danger);
+        }
+        
+        /* রেস্পন্সিভ ডিজাইন */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .dashboard {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .books-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .book-list-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .manage-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .filters {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .books-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- হেডার -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>লাইব্রেরি ম্যানেজমেন্ট</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="dashboard">ড্যাশবোর্ড</a></li>
+                    <li><a href="#" class="nav-link" data-page="library">লাইব্রেরি</a></li>
+                    <li><a href="#" class="nav-link" data-page="sections">বিভাগসমূহ</a></li>
+                    <li><a href="#" class="nav-link" data-page="collections">সমগ্র তৈরি</a></li>
+                    <li><a href="#" class="nav-link" data-page="add-book">বই যুক্ত করুন</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- মূল কন্টেন্ট -->
+    <main class="container">
+        <!-- ড্যাশবোর্ড পৃষ্ঠা -->
+        <section id="dashboard" class="main-content active">
+            <h2 style="margin-bottom: 25px; font-size: 2rem;">ড্যাশবোর্ড ওভারভিউ</h2>
+            
+            <div class="dashboard">
+                <div class="stat-card">
+                    <div class="stat-icon books">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-books">0</h3>
+                        <p>মোট বই</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon categories">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-categories">0</h3>
+                        <p>ক্যাটাগরি</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon authors">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-authors">0</h3>
+                        <p>লেখক</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon available">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="available-books">0</h3>
+                        <p>সুলভ বই</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <h2><i class="fas fa-fire"></i> সর্বাধিক জনপ্রিয় বই</h2>
+                <span class="view-all" id="view-all-books-link">
+                    সকল বই দেখুন <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+            
+            <div class="books-container" id="popular-books">
+                <!-- জনপ্রিয় বইগুলি এখানে লোড হবে -->
+            </div>
+        </section>
+
+        <!-- লাইব্রেরি পৃষ্ঠা -->
+        <section id="library" class="main-content">
+            <div class="page-header">
+                <h2>লাইব্রেরির সকল বই</h2>
+                <div>
+                    <button class="btn btn-secondary" id="reset-filters">
+                        <i class="fas fa-redo"></i> ফিল্টার রিসেট
+                    </button>
+                    <button class="btn btn-success" id="export-json-btn" style="margin-left: 10px;">
+                        <i class="fas fa-download"></i> JSON ডেটা এক্সপোর্ট
+                    </button>
+                    <button class="btn btn-primary" id="import-json-btn" style="margin-left: 10px;">
+                        <i class="fas fa-upload"></i> JSON ডেটা ইমপোর্ট
+                    </button>
+                </div>
+            </div>
+            
+            <div class="filters">
+                <div class="form-group">
+                    <label for="filter-category"><i class="fas fa-tag"></i> ক্যাটাগরি দ্বারা ফিল্টার</label>
+                    <select id="filter-category" class="form-control">
+                        <option value="">সকল ক্যাটাগরি</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="filter-author"><i class="fas fa-user-edit"></i> লেখক দ্বারা ফিল্টার</label>
+                    <select id="filter-author" class="form-control">
+                        <option value="">সকল লেখক</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="filter-status"><i class="fas fa-check-circle"></i> অবস্থা দ্বারা ফিল্টার</label>
+                    <select id="filter-status" class="form-control">
+                        <option value="">সকল বই</option>
+                        <option value="available">সুলভ</option>
+                        <option value="unavailable">অসুলভ</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="search-book"><i class="fas fa-search"></i> বই খুঁজুন</label>
+                    <input type="text" id="search-book" class="form-control" placeholder="বইয়ের নাম বা লেখক">
+                </div>
+            </div>
+            
+            <div class="books-container" id="all-books">
+                <!-- সকল বইগুলি এখানে লোড হবে -->
+            </div>
+        </section>
+
+        <!-- বিভাগসমূহ পৃষ্ঠা -->
+        <section id="sections" class="main-content">
+            <div class="page-header">
+                <h2>বই বিভাগসমূহ</h2>
+                <button class="btn btn-primary" id="manage-authors-categories">
+                    <i class="fas fa-cog"></i> লেখক ও ক্যাটাগরি ম্যানেজ করুন
+                </button>
+            </div>
+            
+            <!-- উপন্যাস সমগ্র সেকশন -->
+            <div class="section-header">
+                <h2><i class="fas fa-book"></i> উপন্যাস সমগ্র</h2>
+                <span class="badge" style="background-color: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600;" id="novel-count">0 বই</span>
+            </div>
+            
+            <div class="books-list">
+                <div class="books-list-header">
+                    <i class="fas fa-book-open"></i> উপন্যাসের তালিকা
+                </div>
+                <div class="books-list-content" id="novels-list">
+                    <!-- উপন্যাসের তালিকা এখানে লোড হবে -->
+                </div>
+            </div>
+            
+            <!-- ইসলামিক বই সেকশন -->
+            <div class="section-header">
+                <h2><i class="fas fa-mosque"></i> ইসলামিক বই</h2>
+                <span class="badge" style="background-color: #43aa8b; color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600;" id="islamic-count">0 বই</span>
+            </div>
+            
+            <div class="books-list islamic-section">
+                <div class="books-list-header">
+                    <i class="fas fa-star-and-crescent"></i> ইসলামিক বইয়ের তালিকা
+                </div>
+                <div class="books-list-content" id="islamic-books-list">
+                    <!-- ইসলামিক বইয়ের তালিকা এখানে লোড হবে -->
+                </div>
+            </div>
+            
+            <!-- অন্যান্য বই সেকশন -->
+            <div class="section-header">
+                <h2><i class="fas fa-th-large"></i> অন্যান্য বই</h2>
+                <span class="badge" style="background-color: #f8961e; color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600;" id="other-count">0 বই</span>
+            </div>
+            
+            <div class="books-list other-section">
+                <div class="books-list-header">
+                    <i class="fas fa-layer-group"></i> অন্যান্য বইয়ের তালিকা
+                </div>
+                <div class="books-list-content" id="other-books-list">
+                    <!-- অন্যান্য বইয়ের তালিকা এখানে লোড হবে -->
+                </div>
+            </div>
+        </section>
+
+        <!-- সমগ্র তৈরি পৃষ্ঠা -->
+        <section id="collections" class="main-content">
+            <div class="page-header">
+                <h2>লেখক সমগ্র তৈরি</h2>
+                <button class="btn btn-success" id="save-collection-btn">
+                    <i class="fas fa-save"></i> সমগ্র সংরক্ষণ করুন
+                </button>
+            </div>
+            
+            <div class="create-collection-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="collection-author"><i class="fas fa-user-edit"></i> লেখক নির্বাচন করুন</label>
+                        <select id="collection-author" class="form-control">
+                            <option value="">লেখক নির্বাচন করুন</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="collection-name"><i class="fas fa-heading"></i> সমগ্রের নাম</label>
+                        <input type="text" id="collection-name" class="form-control" placeholder="যেমন: হুমায়ূন আহমেদ সমগ্র">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="collection-category"><i class="fas fa-tag"></i> সমগ্র ক্যাটাগরি</label>
+                        <input type="text" id="collection-category" class="form-control" placeholder="যেমন: হুমায়ূন আহমেদ, হিমু, মিসির আলি">
+                        <small style="color: var(--gray); margin-top: 5px;">কমা দিয়ে আলাদা করে একাধিক ক্যাটাগরি যোগ করুন</small>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <button class="btn btn-primary" id="create-collection-btn">
+                        <i class="fas fa-plus-circle"></i> সমগ্র তৈরি করুন
+                    </button>
+                </div>
+            </div>
+            
+            <div class="collection-preview" id="collection-preview" style="display: none;">
+                <div class="collection-preview-header">
+                    <h3 id="collection-title">লেখক সমগ্র</h3>
+                    <span class="badge" style="background-color: #7209b7; color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600;" id="collection-book-count">0 বই</span>
+                </div>
+                
+                <div id="collection-categories-container" style="margin-bottom: 15px;">
+                    <!-- ক্যাটাগরি চিপগুলি এখানে দেখানো হবে -->
+                </div>
+                
+                <div class="books-list author-collection">
+                    <div class="books-list-header">
+                        <i class="fas fa-user-edit"></i> <span id="collection-author-name">লেখকের নাম</span> এর বইসমূহ
+                    </div>
+                    <div class="books-list-content" id="collection-books-list">
+                        <!-- সমগ্রের বই তালিকা এখানে দেখানো হবে -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- সংরক্ষিত সমগ্রসমূহ -->
+            <div class="section-header" style="margin-top: 40px;">
+                <h2><i class="fas fa-folder-open"></i> সংরক্ষিত সমগ্রসমূহ</h2>
+            </div>
+            
+            <div id="saved-collections">
+                <!-- সংরক্ষিত সমগ্রসমূহ এখানে দেখানো হবে -->
+            </div>
+        </section>
+
+        <!-- বই যোগ করার পৃষ্ঠা -->
+        <section id="add-book" class="main-content">
+            <div class="page-header">
+                <h2>নতুন বই যুক্ত করুন</h2>
+                <button class="btn btn-secondary" id="view-library-from-add">
+                    <i class="fas fa-book"></i> লাইব্রেরি দেখুন
+                </button>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="add-book-tab">বই যুক্ত করুন</button>
+                <button class="tab-btn" data-tab="manage-tab">লেখক ও ক্যাটাগরি ম্যানেজ করুন</button>
+                <button class="tab-btn" data-tab="backup-tab">ব্যাকআপ ও রিস্টোর</button>
+            </div>
+            
+            <!-- বই যুক্ত করুন ট্যাব -->
+            <div class="tab-content active" id="add-book-tab">
+                <div class="form-container">
+                    <form id="book-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-title"><i class="fas fa-book"></i> বইয়ের নাম *</label>
+                                <input type="text" id="book-title" class="form-control" placeholder="বইয়ের পূর্ণ নাম" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="book-author"><i class="fas fa-user-edit"></i> লেখক *</label>
+                                <select id="book-author" class="form-control" required>
+                                    <option value="">লেখক নির্বাচন করুন</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-category"><i class="fas fa-tag"></i> ক্যাটাগরি *</label>
+                                <select id="book-category" class="form-control" required>
+                                    <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="book-isbn"><i class="fas fa-barcode"></i> ISBN নম্বর (ঐচ্ছিক)</label>
+                                <input type="text" id="book-isbn" class="form-control" placeholder="আইএসবিএন নম্বর">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-year"><i class="fas fa-calendar-alt"></i> প্রকাশনার বছর (ঐচ্ছিক)</label>
+                                <input type="number" id="book-year" class="form-control" placeholder="যেমন: ২০২০" min="1900" max="2025">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="book-status"><i class="fas fa-check-circle"></i> বইয়ের অবস্থা *</label>
+                                <select id="book-status" class="form-control" required>
+                                    <option value="available">সুলভ (লাইব্রেরিতে আছে)</option>
+                                    <option value="unavailable">অসুলভ (লাইব্রেরিতে নেই)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="book-description"><i class="fas fa-align-left"></i> বইয়ের বর্ণনা (ঐচ্ছিক)</label>
+                            <textarea id="book-description" class="form-control" rows="4" placeholder="বইয়ের সংক্ষিপ্ত বর্ণনা"></textarea>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 30px;">
+                            <button type="submit" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;">
+                                <i class="fas fa-plus-circle"></i> বই যুক্ত করুন
+                            </button>
+                            <button type="reset" class="btn btn-secondary" style="padding: 15px 30px; font-size: 1.1rem; margin-left: 15px;">
+                                <i class="fas fa-redo"></i> রিসেট করুন
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- লেখক ও ক্যাটাগরি ম্যানেজ করুন ট্যাব -->
+            <div class="tab-content" id="manage-tab">
+                <div class="manage-container">
+                    <!-- লেখক ম্যানেজমেন্ট -->
+                    <div class="manage-box">
+                        <h3><i class="fas fa-user-edit"></i> লেখক ম্যানেজমেন্ট</h3>
+                        
+                        <div class="form-group">
+                            <label for="new-author-name">নতুন লেখক যুক্ত করুন</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="new-author-name" class="form-control" placeholder="লেখকের নাম">
+                                <button class="btn btn-primary" id="add-author-btn" style="white-space: nowrap;">যুক্ত করুন</button>
+                            </div>
+                        </div>
+                        
+                        <div class="manage-list" id="authors-list">
+                            <!-- লেখকদের তালিকা -->
+                        </div>
+                    </div>
+                    
+                    <!-- ক্যাটাগরি ম্যানেজমেন্ট -->
+                    <div class="manage-box">
+                        <h3><i class="fas fa-tags"></i> ক্যাটাগরি ম্যানেজমেন্ট</h3>
+                        
+                        <div class="form-group">
+                            <label for="new-category-name">নতুন ক্যাটাগরি যুক্ত করুন</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="new-category-name" class="form-control" placeholder="ক্যাটাগরির নাম">
+                                <button class="btn btn-primary" id="add-category-btn" style="white-space: nowrap;">যুক্ত করুন</button>
+                            </div>
+                        </div>
+                        
+                        <div class="manage-list" id="categories-list">
+                            <!-- ক্যাটাগরির তালিকা -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ব্যাকআপ ও রিস্টোর ট্যাব -->
+            <div class="tab-content" id="backup-tab">
+                <div class="manage-container">
+                    <!-- ডেটা ব্যাকআপ -->
+                    <div class="manage-box">
+                        <h3><i class="fas fa-database"></i> ডেটা ব্যাকআপ</h3>
+                        <p style="margin-bottom: 15px; color: var(--gray);">
+                            আপনার লাইব্রেরির সমস্ত ডেটা ব্যাকআপ করুন এবং ডাউনলোড করুন।
+                        </p>
+                        <button class="btn btn-success" id="backup-data-btn" style="width: 100%;">
+                            <i class="fas fa-download"></i> সম্পূর্ণ ডেটা ব্যাকআপ করুন
+                        </button>
+                    </div>
+                    
+                    <!-- ডেটা রিস্টোর -->
+                    <div class="manage-box">
+                        <h3><i class="fas fa-upload"></i> ডেটা রিস্টোর</h3>
+                        <p style="margin-bottom: 15px; color: var(--gray);">
+                            পূর্বে সংরক্ষিত ডেটা আপলোড করে রিস্টোর করুন।
+                        </p>
+                        <div class="form-group">
+                            <label for="restore-file">JSON ফাইল নির্বাচন করুন</label>
+                            <input type="file" id="restore-file" class="form-control" accept=".json">
+                        </div>
+                        <button class="btn btn-primary" id="restore-data-btn" style="width: 100%; margin-top: 10px;">
+                            <i class="fas fa-upload"></i> ডেটা রিস্টোর করুন
+                        </button>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="reset-data">ডেটা রিসেট</label>
+                            <button class="btn btn-danger" id="reset-data-btn" style="width: 100%;">
+                                <i class="fas fa-trash"></i> সব ডেটা রিসেট করুন (সতর্ক!)
+                            </button>
+                            <small style="color: var(--danger); display: block; margin-top: 5px;">
+                                সতর্কতা: এই অপশন সব ডেটা মুছে ফেলবে এবং ডিফল্ট ডেটাতে ফিরে যাবে।
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- বই সম্পাদনা মডাল -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>বই সম্পাদনা করুন</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-book-form">
+                    <input type="hidden" id="edit-book-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-book-title">বইয়ের নাম *</label>
+                            <input type="text" id="edit-book-title" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-book-author">লেখক *</label>
+                            <select id="edit-book-author" class="form-control" required>
+                                <option value="">লেখক নির্বাচন করুন</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-book-category">ক্যাটাগরি *</label>
+                            <select id="edit-book-category" class="form-control" required>
+                                <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-book-isbn">ISBN নম্বর (ঐচ্ছিক)</label>
+                            <input type="text" id="edit-book-isbn" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-book-year">প্রকাশনার বছর (ঐচ্ছিক)</label>
+                            <input type="number" id="edit-book-year" class="form-control" min="1900" max="2025">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-book-status">বইয়ের অবস্থা *</label>
+                            <select id="edit-book-status" class="form-control" required>
+                                <option value="available">সুলভ</option>
+                                <option value="unavailable">অসুলভ</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-book-description">বইয়ের বর্ণনা (ঐচ্ছিক)</label>
+                        <textarea id="edit-book-description" class="form-control" rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary close-modal">বাতিল</button>
+                <button type="button" class="btn btn-primary" id="save-edit-btn">সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ফুটার -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-book-open"></i>
+                <h2>লাইব্রেরি ম্যানেজমেন্ট</h2>
+            </div>
+            <div class="copyright">
+                <p>© ২০২৩ লাইব্রেরি ম্যানেজমেন্ট সিস্টেম | সকল অধিকার সংরক্ষিত</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- টোস্ট নোটিফিকেশন -->
+    <div id="toast-notification" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">ডেটা সংরক্ষণ করা হয়েছে!</span>
+    </div>
+
+    <script>
+        // লাইব্রেরি ডেটা ম্যানেজমেন্ট
+        const LIBRARY_DATA_KEY = 'libraryManagementSystem_v2';
+        
+        // প্রাথমিক JSON ডেটা
+        const initialLibraryData = {
+            books: [
+                {
+                    id: 1,
+                    title: "পদ্মা নদীর মাঝি",
+                    author: "মানিক বন্দ্যোপাধ্যায়",
+                    category: "উপন্যাস",
+                    isbn: "9789840411567",
+                    year: 1936,
+                    status: "available",
+                    description: "বাংলা সাহিত্যের একটি কালজয়ী উপন্যাস যেটি পদ্মা নদীর মাঝিদের জীবন সংগ্রামের গল্প বলে।",
+                    addedDate: "2023-01-15"
+                },
+                {
+                    id: 2,
+                    title: "মৃত্যুক্ষুধা",
+                    author: "কাজী নজরুল ইসলাম",
+                    category: "উপন্যাস",
+                    isbn: "9844580475",
+                    year: 1930,
+                    status: "unavailable",
+                    description: "নজরুল ইসলামের একটি সামাজিক উপন্যাস যা তৎকালীন সমাজের বাস্তবতা চিত্রিত করে।",
+                    addedDate: "2023-02-20"
+                },
+                {
+                    id: 3,
+                    title: "হাজার বছর ধরে",
+                    author: "জহির রায়হান",
+                    category: "উপন্যাস",
+                    isbn: "9789840411352",
+                    year: 1964,
+                    status: "available",
+                    description: "বাংলাদেশের গ্রামীণ সমাজের রূপান্তরের গল্প এই উপন্যাসে বর্ণিত হয়েছে।",
+                    addedDate: "2023-03-10"
+                },
+                {
+                    id: 4,
+                    title: "লালসালু",
+                    author: "সৈয়দ ওয়ালীউল্লাহ",
+                    category: "উপন্যাস",
+                    isbn: "9844581331",
+                    year: 1948,
+                    status: "unavailable",
+                    description: "একটি গ্রাম্য সমাজের কুসংস্কার ও সামাজিক সমস্যার চিত্রায়ন।",
+                    addedDate: "2023-03-25"
+                },
+                {
+                    id: 5,
+                    title: "কৃষ্ণপক্ষ",
+                    author: "সুনীল গঙ্গোপাধ্যায়",
+                    category: "উপন্যাস",
+                    isbn: "9788171679645",
+                    year: 1996,
+                    status: "available",
+                    description: "সুনীল গঙ্গোপাধ্যায়ের একটি জনপ্রিয় উপন্যাস।",
+                    addedDate: "2023-04-05"
+                },
+                {
+                    id: 6,
+                    title: "ফিকহুস সুন্নাহ",
+                    author: "সাইয়েদ সাবিক",
+                    category: "ইসলামিক",
+                    isbn: "9789848390160",
+                    year: 2009,
+                    status: "available",
+                    description: "ফিকহ সংক্রান্ত একটি বিখ্যাত বই যা সুন্নাহ ভিত্তিক ফিকহ আলোচনা করে।",
+                    addedDate: "2023-04-18"
+                },
+                {
+                    id: 7,
+                    title: "রিয়াযুস স্বা-লিহীন",
+                    author: "ইমাম নববী",
+                    category: "ইসলামিক",
+                    isbn: "9789848390177",
+                    year: 2010,
+                    status: "available",
+                    description: "হাদীস সংকলনের একটি গুরুত্বপূর্ণ বই যা ইসলামী জীবনের বিভিন্ন দিক আলোচনা করে।",
+                    addedDate: "2023-05-02"
+                },
+                {
+                    id: 8,
+                    title: "সোনালী কাবিন",
+                    author: "আল মাহমুদ",
+                    category: "কবিতা",
+                    isbn: "9847009301264",
+                    year: 1973,
+                    status: "available",
+                    description: "আল মাহমুদের একটি বিখ্যাত কাব্যগ্রন্থ যা বাংলা কবিতায় নতুন মাত্রা যুক্ত করে।",
+                    addedDate: "2023-05-15"
+                },
+                {
+                    id: 9,
+                    title: "বাঙ্গালীর ইতিহাস",
+                    author: "নীহাররঞ্জন রায়",
+                    category: "ইতিহাস",
+                    isbn: "8177562413",
+                    year: 1949,
+                    status: "available",
+                    description: "বাঙ্গালী জাতির ইতিহাস নিয়ে রচিত একটি প্রামাণ্য গ্রন্থ।",
+                    addedDate: "2023-05-28"
+                },
+                {
+                    id: 10,
+                    title: "হিমু",
+                    author: "হুমায়ূন আহমেদ",
+                    category: "উপন্যাস",
+                    isbn: "9789840412342",
+                    year: 1990,
+                    status: "available",
+                    description: "হুমায়ূন আহমেদের বিখ্যাত হিমু সিরিজের একটি বই।",
+                    addedDate: "2023-06-10"
+                },
+                {
+                    id: 11,
+                    title: "মিসির আলি অমনিবাস",
+                    author: "হুমায়ূন আহমেদ",
+                    category: "উপন্যাস",
+                    isbn: "9789840412359",
+                    year: 1992,
+                    status: "available",
+                    description: "মিসির আলি চরিত্রের উপর ভিত্তি করে রচিত গল্পসমগ্র।",
+                    addedDate: "2023-06-22"
+                },
+                {
+                    id: 12,
+                    title: "দেবদাস",
+                    author: "শরৎচন্দ্র চট্টোপাধ্যায়",
+                    category: "উপন্যাস",
+                    isbn: "9788171679646",
+                    year: 1917,
+                    status: "available",
+                    description: "শরৎচন্দ্র চট্টোপাধ্যায়ের বিখ্যাত উপন্যাস।",
+                    addedDate: "2023-07-05"
+                }
+            ],
+            authors: [
+                "মানিক বন্দ্যোপাধ্যায়",
+                "কাজী নজরুল ইসলাম",
+                "জহির রায়হান",
+                "সৈয়দ ওয়ালীউল্লাহ",
+                "সুনীল গঙ্গোপাধ্যায়",
+                "সাইয়েদ সাবিক",
+                "ইমাম নববী",
+                "আল মাহমুদ",
+                "নীহাররঞ্জন রায়",
+                "রবীন্দ্রনাথ ঠাকুর",
+                "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+                "হুমায়ূন আহমেদ",
+                "মুহাম্মদ জাফর ইকবাল",
+                "শরৎচন্দ্র চট্টোপাধ্যায়"
+            ],
+            categories: [
+                "উপন্যাস",
+                "ইসলামিক",
+                "কবিতা",
+                "নাটক",
+                "ইতিহাস",
+                "বিজ্ঞান",
+                "দর্শন",
+                "ধর্ম",
+                "আত্মজীবনী",
+                "প্রযুক্তি",
+                "শিশু সাহিত্য",
+                "অন্যান্য"
+            ],
+            collections: [
+                {
+                    id: 1,
+                    name: "হুমায়ূন আহমেদ সমগ্র",
+                    author: "হুমায়ূন আহমেদ",
+                    categories: ["হুমায়ূন আহমেদ", "হিমু", "মিসির আলি"],
+                    bookCount: 2,
+                    createdAt: "2023-10-15T10:30:00Z"
+                }
+            ],
+            lastBookId: 12,
+            lastCollectionId: 1,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        };
+        
+        // গ্লোবাল ভ্যারিয়েবল ডিক্লেয়ারেশন
+        let libraryData = {};
+        let libraryBooks = [];
+        let authorsList = [];
+        let categoriesList = [];
+        let collectionsList = [];
+        let nextBookId = 1;
+        let nextCollectionId = 1;
+        
+        // লাইব্রেরি ডেটা লোড করার ফাংশন
+        function loadLibraryData() {
+            const data = localStorage.getItem(LIBRARY_DATA_KEY);
+            if (data) {
+                const parsedData = JSON.parse(data);
+                
+                // পুরানো ভার্সন থেকে নতুন ভার্সনে আপগ্রেড
+                if (!parsedData.lastBookId) {
+                    parsedData.lastBookId = parsedData.books ? Math.max(...parsedData.books.map(book => book.id)) + 1 : 1;
+                }
+                if (!parsedData.lastCollectionId) {
+                    parsedData.lastCollectionId = parsedData.collections ? Math.max(...parsedData.collections.map(col => col.id)) + 1 : 1;
+                }
+                
+                return parsedData;
+            } else {
+                saveLibraryData(initialLibraryData);
+                return initialLibraryData;
+            }
+        }
+        
+        // ডেটা সেভ করার ফাংশন
+        function saveLibraryData(data) {
+            // আপডেট করা সময় সেট করুন
+            data.updatedAt = new Date().toISOString();
+            
+            // ID সঠিকভাবে সেট করুন
+            if (!data.lastBookId) {
+                data.lastBookId = data.books ? Math.max(...data.books.map(book => book.id || 0)) + 1 : 1;
+            }
+            if (!data.lastCollectionId) {
+                data.lastCollectionId = data.collections ? Math.max(...data.collections.map(col => col.id || 0)) + 1 : 1;
+            }
+            
+            localStorage.setItem(LIBRARY_DATA_KEY, JSON.stringify(data, null, 2));
+            showToast('ডেটা সফলভাবে সংরক্ষণ করা হয়েছে!');
+        }
+        
+        // সব ডেটা রিফ্রেশ করুন
+        function refreshAllData() {
+            libraryData = loadLibraryData();
+            libraryBooks = libraryData.books || [];
+            authorsList = libraryData.authors || [];
+            categoriesList = libraryData.categories || [];
+            collectionsList = libraryData.collections || [];
+            nextBookId = libraryData.lastBookId || (libraryBooks.length > 0 ? Math.max(...libraryBooks.map(book => book.id)) + 1 : 1);
+            nextCollectionId = libraryData.lastCollectionId || (collectionsList.length > 0 ? Math.max(...collectionsList.map(col => col.id)) + 1 : 1);
+        }
+        
+        // টোস্ট মেসেজ দেখান
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            
+            if (isError) {
+                toast.classList.add('error');
+            } else {
+                toast.classList.remove('error');
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // JSON ডেটা এক্সপোর্ট করার ফাংশন
+        function exportToJson() {
+            const dataStr = JSON.stringify(libraryData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = 'library_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showToast('ডেটা সফলভাবে এক্সপোর্ট করা হয়েছে!');
+        }
+        
+        // JSON ডেটা ইমপোর্ট করার ফাংশন
+        function importFromJson(file) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    // ডেটা ভ্যালিডেশন
+                    if (!importedData.books || !Array.isArray(importedData.books)) {
+                        throw new Error('অবৈধ ডেটা ফর্ম্যাট: বইয়ের তালিকা পাওয়া যায়নি');
+                    }
+                    
+                    // ডেটা সংরক্ষণ
+                    saveLibraryData(importedData);
+                    
+                    // সব ডেটা রিফ্রেশ
+                    refreshAllData();
+                    
+                    // সব পেজ রিফ্রেশ
+                    refreshAllPages();
+                    
+                    showToast('ডেটা সফলভাবে ইমপোর্ট করা হয়েছে!');
+                } catch (error) {
+                    console.error('ডেটা ইমপোর্ট করতে সমস্যা:', error);
+                    showToast('ডেটা ইমপোর্ট করতে সমস্যা হয়েছে: ' + error.message, true);
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        // সব পেজ রিফ্রেশ করুন
+        function refreshAllPages() {
+            updateDashboard();
+            loadPopularBooks();
+            updateFilters();
+            loadSectionBooks();
+            loadCollections();
+            updateAuthorSelect();
+            updateCategorySelect();
+            updateCollectionAuthorSelect();
+            loadAuthorsList();
+            loadCategoriesList();
+            
+            // যদি লাইব্রেরি পৃষ্ঠা সক্রিয় থাকে, বই লোড করুন
+            if (document.getElementById('library').classList.contains('active')) {
+                loadAllBooks();
+            }
+        }
+        
+        // সব ডেটা রিসেট করুন
+        function resetAllData() {
+            if (confirm('আপনি কি নিশ্চিত যে আপনি সব ডেটা রিসেট করতে চান? এই কাজটি পূর্বাবস্থায় ফিরিয়ে নেয়া যাবে না।')) {
+                saveLibraryData(initialLibraryData);
+                refreshAllData();
+                refreshAllPages();
+                showToast('সব ডেটা সফলভাবে রিসেট করা হয়েছে!');
+            }
+        }
+        
+        // DOM এলিমেন্ট
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mainContents = document.querySelectorAll('.main-content');
+        const dashboardPage = document.getElementById('dashboard');
+        const libraryPage = document.getElementById('library');
+        const sectionsPage = document.getElementById('sections');
+        const collectionsPage = document.getElementById('collections');
+        const addBookPage = document.getElementById('add-book');
+        const bookForm = document.getElementById('book-form');
+        const editBookForm = document.getElementById('edit-book-form');
+        const editModal = document.getElementById('edit-modal');
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        const saveEditBtn = document.getElementById('save-edit-btn');
+        const viewAllBooksLink = document.getElementById('view-all-books-link');
+        const viewLibraryFromAddBtn = document.getElementById('view-library-from-add');
+        const resetFiltersBtn = document.getElementById('reset-filters');
+        const exportJsonBtn = document.getElementById('export-json-btn');
+        const importJsonBtn = document.getElementById('import-json-btn');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const addAuthorBtn = document.getElementById('add-author-btn');
+        const addCategoryBtn = document.getElementById('add-category-btn');
+        const newAuthorName = document.getElementById('new-author-name');
+        const newCategoryName = document.getElementById('new-category-name');
+        const manageAuthorsCategoriesBtn = document.getElementById('manage-authors-categories');
+        const createCollectionBtn = document.getElementById('create-collection-btn');
+        const saveCollectionBtn = document.getElementById('save-collection-btn');
+        const collectionAuthorSelect = document.getElementById('collection-author');
+        const collectionNameInput = document.getElementById('collection-name');
+        const collectionCategoryInput = document.getElementById('collection-category');
+        const collectionPreview = document.getElementById('collection-preview');
+        const collectionCategoriesContainer = document.getElementById('collection-categories-container');
+        const backupDataBtn = document.getElementById('backup-data-btn');
+        const restoreDataBtn = document.getElementById('restore-data-btn');
+        const restoreFileInput = document.getElementById('restore-file');
+        const resetDataBtn = document.getElementById('reset-data-btn');
+        
+        // ফিল্টার এলিমেন্ট
+        const filterCategory = document.getElementById('filter-category');
+        const filterAuthor = document.getElementById('filter-author');
+        const filterStatus = document.getElementById('filter-status');
+        const searchBook = document.getElementById('search-book');
+        
+        // ড্যাশবোর্ড এলিমেন্ট
+        const totalBooksEl = document.getElementById('total-books');
+        const totalCategoriesEl = document.getElementById('total-categories');
+        const totalAuthorsEl = document.getElementById('total-authors');
+        const availableBooksEl = document.getElementById('available-books');
+        const popularBooksContainer = document.getElementById('popular-books');
+        const allBooksContainer = document.getElementById('all-books');
+        
+        // বিভাগ এলিমেন্ট
+        const novelsList = document.getElementById('novels-list');
+        const islamicBooksList = document.getElementById('islamic-books-list');
+        const otherBooksList = document.getElementById('other-books-list');
+        const novelCount = document.getElementById('novel-count');
+        const islamicCount = document.getElementById('islamic-count');
+        const otherCount = document.getElementById('other-count');
+        
+        // সমগ্র এলিমেন্ট
+        const collectionBooksList = document.getElementById('collection-books-list');
+        const collectionTitle = document.getElementById('collection-title');
+        const collectionAuthorName = document.getElementById('collection-author-name');
+        const collectionBookCount = document.getElementById('collection-book-count');
+        const savedCollectionsContainer = document.getElementById('saved-collections');
+        
+        // লেখক ও ক্যাটাগরি এলিমেন্ট
+        const authorsListContainer = document.getElementById('authors-list');
+        const categoriesListContainer = document.getElementById('categories-list');
+        const bookAuthorSelect = document.getElementById('book-author');
+        const bookCategorySelect = document.getElementById('book-category');
+        
+        // প্রারম্ভিক সেটআপ
+        document.addEventListener('DOMContentLoaded', () => {
+            // সব ডেটা লোড করুন
+            refreshAllData();
+            
+            // সব পেজ আপডেট করুন
+            refreshAllPages();
+            
+            // ইভেন্ট লিসেনার সেটআপ
+            setupEventListeners();
+            
+            showToast('লাইব্রেরি সিস্টেম লোড করা হয়েছে!');
+        });
+        
+        // সব ইভেন্ট লিসেনার সেটআপ
+        function setupEventListeners() {
+            // নেভিগেশন হ্যান্ডলিং
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    
+                    // সক্রিয় নেভ লিঙ্ক আপডেট করুন
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // সক্রিয় পৃষ্ঠা দেখান
+                    mainContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(page).classList.add('active');
+                    
+                    // পৃষ্ঠা অনুযায়ী কন্টেন্ট লোড করুন
+                    if (page === 'library') {
+                        loadAllBooks();
+                    } else if (page === 'dashboard') {
+                        loadPopularBooks();
+                    } else if (page === 'sections') {
+                        loadSectionBooks();
+                    } else if (page === 'collections') {
+                        updateCollectionAuthorSelect();
+                    } else if (page === 'add-book') {
+                        updateAuthorSelect();
+                        updateCategorySelect();
+                        loadAuthorsList();
+                        loadCategoriesList();
+                    }
+                });
+            });
+            
+            // "সকল বই দেখুন" লিঙ্ক - এটি এখন স্প্যান ট্যাগ
+            if (viewAllBooksLink) {
+                viewAllBooksLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // সক্রিয় নেভ লিঙ্ক আপডেট করুন
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    document.querySelector('[data-page="library"]').classList.add('active');
+                    
+                    // সক্রিয় পৃষ্ঠা দেখান
+                    mainContents.forEach(content => content.classList.remove('active'));
+                    libraryPage.classList.add('active');
+                    
+                    // বই লোড করুন
+                    loadAllBooks();
+                    updateFilters();
+                });
+            }
+            
+            // JSON এক্সপোর্ট বাটন
+            exportJsonBtn.addEventListener('click', exportToJson);
+            
+            // JSON ইমপোর্ট বাটন
+            importJsonBtn.addEventListener('click', () => {
+                restoreFileInput.click();
+            });
+            
+            // ফাইল সিলেক্ট করলে
+            restoreFileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    importFromJson(e.target.files[0]);
+                }
+            });
+            
+            // ব্যাকআপ বাটন
+            backupDataBtn.addEventListener('click', exportToJson);
+            
+            // রিস্টোর বাটন
+            restoreDataBtn.addEventListener('click', () => {
+                restoreFileInput.click();
+            });
+            
+            // রিসেট বাটন
+            resetDataBtn.addEventListener('click', resetAllData);
+            
+            // ট্যাব হ্যান্ডলিং
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // সক্রিয় ট্যাব আপডেট করুন
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // সক্রিয় ট্যাব কন্টেন্ট দেখান
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // লেখক ও ক্যাটাগরি ম্যানেজমেন্ট পেজে যান
+            manageAuthorsCategoriesBtn.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                document.querySelector('[data-page="add-book"]').classList.add('active');
+                
+                mainContents.forEach(content => content.classList.remove('active'));
+                addBookPage.classList.add('active');
+                
+                // ম্যানেজমেন্ট ট্যাবে স্যুইচ করুন
+                tabBtns.forEach(b => b.classList.remove('active'));
+                document.querySelector('[data-tab="manage-tab"]').classList.add('active');
+                
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById('manage-tab').classList.add('active');
+                
+                // লেখক ও ক্যাটাগরি লোড করুন
+                updateAuthorSelect();
+                updateCategorySelect();
+                loadAuthorsList();
+                loadCategoriesList();
+            });
+            
+            // নতুন লেখক যুক্ত করুন
+            addAuthorBtn.addEventListener('click', () => {
+                const authorName = newAuthorName.value.trim();
+                if (authorName) {
+                    // লেখক নেই কিনা চেক করুন
+                    if (!authorsList.includes(authorName)) {
+                        authorsList.push(authorName);
+                        
+                        // লাইব্রেরি ডেটা আপডেট করুন
+                        libraryData.authors = authorsList;
+                        saveLibraryData(libraryData);
+                        refreshAllData();
+                        
+                        // লেখক লিস্ট আপডেট করুন
+                        loadAuthorsList();
+                        updateAuthorSelect();
+                        updateCollectionAuthorSelect();
+                        updateFilters();
+                        
+                        // ইনপুট ফিল্ড ক্লিয়ার করুন
+                        newAuthorName.value = '';
+                        
+                        showToast(`"${authorName}" লেখক সফলভাবে যুক্ত হয়েছে!`);
+                    } else {
+                        showToast('এই লেখক ইতিমধ্যেই তালিকায় আছে!', true);
+                    }
+                } else {
+                    showToast('লেখকের নাম লিখুন!', true);
+                }
+            });
+            
+            // নতুন ক্যাটাগরি যুক্ত করুন
+            addCategoryBtn.addEventListener('click', () => {
+                const categoryName = newCategoryName.value.trim();
+                if (categoryName) {
+                    // ক্যাটাগরি নেই কিনা চেক করুন
+                    if (!categoriesList.includes(categoryName)) {
+                        categoriesList.push(categoryName);
+                        
+                        // লাইব্রেরি ডেটা আপডেট করুন
+                        libraryData.categories = categoriesList;
+                        saveLibraryData(libraryData);
+                        refreshAllData();
+                        
+                        // ক্যাটাগরি লিস্ট আপডেট করুন
+                        loadCategoriesList();
+                        updateCategorySelect();
+                        updateFilters();
+                        
+                        // ইনপুট ফিল্ড ক্লিয়ার করুন
+                        newCategoryName.value = '';
+                        
+                        showToast(`"${categoryName}" ক্যাটাগরি সফলভাবে যুক্ত হয়েছে!`);
+                    } else {
+                        showToast('এই ক্যাটাগরি ইতিমধ্যেই তালিকায় আছে!', true);
+                    }
+                } else {
+                    showToast('ক্যাটাগরির নাম লিখুন!', true);
+                }
+            });
+            
+            // নতুন বই ফর্ম জমা
+            bookForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // ফর্ম ডেটা সংগ্রহ করুন
+                const newBook = {
+                    id: nextBookId,
+                    title: document.getElementById('book-title').value,
+                    author: document.getElementById('book-author').value,
+                    category: document.getElementById('book-category').value,
+                    isbn: document.getElementById('book-isbn').value || null,
+                    year: document.getElementById('book-year').value ? parseInt(document.getElementById('book-year').value) : null,
+                    status: document.getElementById('book-status').value,
+                    description: document.getElementById('book-description').value || null,
+                    addedDate: new Date().toISOString().split('T')[0]
+                };
+                
+                // বই যুক্ত করুন
+                libraryBooks.push(newBook);
+                
+                // লাইব্রেরি ডেটা আপডেট করুন
+                libraryData.books = libraryBooks;
+                libraryData.lastBookId = nextBookId + 1;
+                saveLibraryData(libraryData);
+                refreshAllData();
+                
+                // সফলতা বার্তা
+                showToast(`"${newBook.title}" বইটি সফলভাবে যুক্ত হয়েছে!`);
+                
+                // ফর্ম রিসেট করুন
+                bookForm.reset();
+                
+                // ড্যাশবোর্ডে ফিরে যান
+                navLinks.forEach(l => l.classList.remove('active'));
+                document.querySelector('[data-page="dashboard"]').classList.add('active');
+                
+                mainContents.forEach(content => content.classList.remove('active'));
+                dashboardPage.classList.add('active');
+                
+                // ড্যাশবোর্ড আপডেট করুন
+                updateDashboard();
+                loadPopularBooks();
+            });
+            
+            // সমগ্র তৈরি করুন
+            createCollectionBtn.addEventListener('click', () => {
+                const selectedAuthor = collectionAuthorSelect.value;
+                const collectionName = collectionNameInput.value.trim();
+                const collectionCategories = collectionCategoryInput.value.trim();
+                
+                if (!selectedAuthor) {
+                    showToast('দয়া করে একজন লেখক নির্বাচন করুন!', true);
+                    return;
+                }
+                
+                // লেখকের বইগুলো পান
+                const authorBooks = libraryBooks.filter(book => book.author === selectedAuthor);
+                
+                if (authorBooks.length === 0) {
+                    showToast('এই লেখকের কোন বই লাইব্রেরিতে নেই!', true);
+                    return;
+                }
+                
+                // সমগ্র প্রিভিউ দেখান
+                collectionPreview.style.display = 'block';
+                
+                // সমগ্র তথ্য আপডেট করুন
+                collectionTitle.textContent = collectionName || `${selectedAuthor} সমগ্র`;
+                collectionAuthorName.textContent = selectedAuthor;
+                collectionBookCount.textContent = `${authorBooks.length} বই`;
+                
+                // ক্যাটাগরি চিপগুলি দেখান
+                collectionCategoriesContainer.innerHTML = '';
+                if (collectionCategories) {
+                    const categoriesArray = collectionCategories.split(',').map(cat => cat.trim()).filter(cat => cat);
+                    categoriesArray.forEach(category => {
+                        const chip = document.createElement('span');
+                        chip.className = 'category-chip';
+                        chip.textContent = category;
+                        collectionCategoriesContainer.appendChild(chip);
+                    });
+                }
+                
+                // বইয়ের তালিকা দেখান
+                collectionBooksList.innerHTML = '';
+                
+                authorBooks.forEach(book => {
+                    const listItem = createBookListItem(book);
+                    collectionBooksList.appendChild(listItem);
+                });
+            });
+            
+            // সমগ্র সংরক্ষণ করুন
+            saveCollectionBtn.addEventListener('click', () => {
+                const selectedAuthor = collectionAuthorSelect.value;
+                const collectionName = collectionNameInput.value.trim() || `${selectedAuthor} সমগ্র`;
+                const collectionCategories = collectionCategoryInput.value.trim();
+                
+                if (!selectedAuthor) {
+                    showToast('দয়া করে একজন লেখক নির্বাচন করুন!', true);
+                    return;
+                }
+                
+                // লেখকের বইগুলো পান
+                const authorBooks = libraryBooks.filter(book => book.author === selectedAuthor);
+                
+                if (authorBooks.length === 0) {
+                    showToast('এই লেখকের কোন বই লাইব্রেরিতে নেই!', true);
+                    return;
+                }
+                
+                // ক্যাটাগরি অ্যারেতে রূপান্তর করুন
+                const categoriesArray = collectionCategories ? 
+                    collectionCategories.split(',').map(cat => cat.trim()).filter(cat => cat) : 
+                    [selectedAuthor];
+                
+                // নতুন সমগ্র তৈরি করুন
+                const newCollection = {
+                    id: nextCollectionId,
+                    name: collectionName,
+                    author: selectedAuthor,
+                    categories: categoriesArray,
+                    bookCount: authorBooks.length,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // সমগ্র সংরক্ষণ করুন
+                collectionsList.push(newCollection);
+                
+                // লাইব্রেরি ডেটা আপডেট করুন
+                libraryData.collections = collectionsList;
+                libraryData.lastCollectionId = nextCollectionId + 1;
+                saveLibraryData(libraryData);
+                refreshAllData();
+                
+                // সংরক্ষিত সমগ্র লোড করুন
+                loadCollections();
+                
+                showToast(`"${collectionName}" সমগ্রটি সফলভাবে সংরক্ষণ করা হয়েছে!`);
+                
+                // ফর্ম রিসেট করুন
+                collectionAuthorSelect.value = '';
+                collectionNameInput.value = '';
+                collectionCategoryInput.value = '';
+                collectionPreview.style.display = 'none';
+            });
+            
+            // ফিল্টার ইভেন্ট লিসেনার
+            filterCategory.addEventListener('change', applyFilters);
+            filterAuthor.addEventListener('change', applyFilters);
+            filterStatus.addEventListener('change', applyFilters);
+            searchBook.addEventListener('input', applyFilters);
+            
+            // ফিল্টার রিসেট করুন
+            resetFiltersBtn.addEventListener('click', () => {
+                filterCategory.value = '';
+                filterAuthor.value = '';
+                filterStatus.value = '';
+                searchBook.value = '';
+                applyFilters();
+            });
+            
+            // মডাল বন্ধ করুন
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    editModal.classList.remove('active');
+                });
+            });
+            
+            // বাইরে ক্লিক করলে মডাল বন্ধ করুন
+            window.addEventListener('click', (e) => {
+                if (e.target === editModal) {
+                    editModal.classList.remove('active');
+                }
+            });
+            
+            // লাইব্রেরি দেখুন বাটন
+            viewLibraryFromAddBtn.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                document.querySelector('[data-page="library"]').classList.add('active');
+                
+                mainContents.forEach(content => content.classList.remove('active'));
+                libraryPage.classList.add('active');
+                
+                loadAllBooks();
+            });
+        }
+        
+        // সমস্ত বই লোড করার ফাংশন
+        function loadAllBooks(filteredBooks = null) {
+            const books = filteredBooks || libraryBooks;
+            allBooksContainer.innerHTML = '';
+            
+            if (books.length === 0) {
+                allBooksContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <i class="fas fa-book-open" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+                        <h3>কোন বই পাওয়া যায়নি</h3>
+                        <p>আপনার ফিল্টার মানদণ্ডের সাথে মিলছে না এমন কোন বই</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            books.forEach(book => {
+                const bookCard = createBookCard(book);
+                allBooksContainer.appendChild(bookCard);
+            });
+        }
+        
+        // জনপ্রিয় বই লোড করার ফাংশন
+        function loadPopularBooks() {
+            popularBooksContainer.innerHTML = '';
+            
+            // সর্বশেষ 4টি বই নিন
+            const popularBooks = [...libraryBooks]
+                .sort((a, b) => b.id - a.id)
+                .slice(0, 4);
+            
+            popularBooks.forEach(book => {
+                const bookCard = createBookCard(book);
+                popularBooksContainer.appendChild(bookCard);
+            });
+        }
+        
+        // বই কার্ড তৈরি করার ফাংশন
+        function createBookCard(book) {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'book-card';
+            bookCard.dataset.id = book.id;
+            
+            const statusText = book.status === 'available' ? 'সুলভ' : 'অসুলভ';
+            const statusClass = book.status === 'available' ? 'status-available' : 'status-unavailable';
+            
+            // বইয়ের ক্যাটাগরি অনুযায়ী কভার ক্লাস নির্ধারণ
+            let coverClass = '';
+            if (book.category === 'উপন্যাস') coverClass = 'novel';
+            else if (book.category === 'ইসলামিক') coverClass = 'islamic';
+            else coverClass = 'other';
+            
+            bookCard.innerHTML = `
+                <div class="book-status ${statusClass}">${statusText}</div>
+                <div class="book-cover ${coverClass}">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="book-info">
+                    <h3>${book.title}</h3>
+                    <div class="book-meta">
+                        <div class="book-meta-item">
+                            <i class="fas fa-user-edit"></i>
+                            <span>${book.author}</span>
+                        </div>
+                        <div class="book-meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span>${book.category}</span>
+                        </div>
+                        ${book.year ? `
+                        <div class="book-meta-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>${book.year}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    ${book.description ? `<p style="margin-bottom: 15px; color: var(--gray); font-size: 0.95rem;">${book.description.substring(0, 100)}${book.description.length > 100 ? '...' : ''}</p>` : ''}
+                    <div class="book-actions">
+                        <button class="btn btn-primary btn-small edit-book-btn">
+                            <i class="fas fa-edit"></i> সম্পাদনা
+                        </button>
+                        <button class="btn btn-secondary btn-small delete-book-btn">
+                            <i class="fas fa-trash"></i> মুছুন
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // সম্পাদনা বাটন ইভেন্ট যোগ করুন
+            const editBtn = bookCard.querySelector('.edit-book-btn');
+            editBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // কার্ডে ক্লিক ইভেন্ট বন্ধ করুন
+                openEditModal(book);
+            });
+            
+            // মুছুন বাটন ইভেন্ট যোগ করুন
+            const deleteBtn = bookCard.querySelector('.delete-book-btn');
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // কার্ডে ক্লিক ইভেন্ট বন্ধ করুন
+                deleteBook(book.id);
+            });
+            
+            // কার্ডে ক্লিক করলে সম্পাদনা মডাল খুলবে
+            bookCard.addEventListener('click', () => {
+                openEditModal(book);
+            });
+            
+            return bookCard;
+        }
+        
+        // বই সম্পাদনা মডাল খুলুন
+        function openEditModal(book) {
+            document.getElementById('edit-book-id').value = book.id;
+            document.getElementById('edit-book-title').value = book.title;
+            document.getElementById('edit-book-author').value = book.author;
+            document.getElementById('edit-book-category').value = book.category;
+            document.getElementById('edit-book-isbn').value = book.isbn || '';
+            document.getElementById('edit-book-year').value = book.year || '';
+            document.getElementById('edit-book-status').value = book.status;
+            document.getElementById('edit-book-description').value = book.description || '';
+            
+            // ড্রপডাউন আপডেট করুন
+            updateAuthorSelect('edit-book-author');
+            updateCategorySelect('edit-book-category');
+            
+            editModal.classList.add('active');
+        }
+        
+        // বই সম্পাদনা সংরক্ষণ করুন
+        saveEditBtn.addEventListener('click', () => {
+            const bookId = parseInt(document.getElementById('edit-book-id').value);
+            const bookIndex = libraryBooks.findIndex(book => book.id === bookId);
+            
+            if (bookIndex !== -1) {
+                // বই আপডেট করুন
+                libraryBooks[bookIndex] = {
+                    ...libraryBooks[bookIndex],
+                    title: document.getElementById('edit-book-title').value,
+                    author: document.getElementById('edit-book-author').value,
+                    category: document.getElementById('edit-book-category').value,
+                    isbn: document.getElementById('edit-book-isbn').value || null,
+                    year: document.getElementById('edit-book-year').value ? parseInt(document.getElementById('edit-book-year').value) : null,
+                    status: document.getElementById('edit-book-status').value,
+                    description: document.getElementById('edit-book-description').value || null
+                };
+                
+                // লাইব্রেরি ডেটা আপডেট করুন
+                libraryData.books = libraryBooks;
+                saveLibraryData(libraryData);
+                refreshAllData();
+                
+                // মডাল বন্ধ করুন
+                editModal.classList.remove('active');
+                
+                // সব পেজ রিফ্রেশ করুন
+                refreshAllPages();
+                
+                showToast('বইটি সফলভাবে আপডেট হয়েছে!');
+            }
+        });
+        
+        // বই মুছুন
+        function deleteBook(bookId) {
+            if (confirm('আপনি কি নিশ্চিত যে আপনি এই বইটি মুছতে চান?')) {
+                libraryBooks = libraryBooks.filter(book => book.id !== bookId);
+                
+                // লাইব্রেরি ডেটা আপডেট করুন
+                libraryData.books = libraryBooks;
+                saveLibraryData(libraryData);
+                refreshAllData();
+                
+                // সব পেজ রিফ্রেশ করুন
+                refreshAllPages();
+                
+                showToast('বইটি সফলভাবে মুছে ফেলা হয়েছে!');
+            }
+        }
+        
+        // ড্যাশবোর্ড আপডেট করুন
+        function updateDashboard() {
+            // মোট বই
+            totalBooksEl.textContent = libraryBooks.length;
+            
+            // ক্যাটাগরি সংখ্যা
+            const categories = [...new Set(libraryBooks.map(book => book.category))];
+            totalCategoriesEl.textContent = categories.length;
+            
+            // লেখক সংখ্যা
+            const authors = [...new Set(libraryBooks.map(book => book.author))];
+            totalAuthorsEl.textContent = authors.length;
+            
+            // সুলভ বই সংখ্যা
+            const availableBooks = libraryBooks.filter(book => book.status === 'available');
+            availableBooksEl.textContent = availableBooks.length;
+        }
+        
+        // বিভাগের বই লোড করুন
+        function loadSectionBooks() {
+            // উপন্যাস লোড করুন
+            const novels = libraryBooks.filter(book => book.category === 'উপন্যাস');
+            novelCount.textContent = `${novels.length} বই`;
+            novelsList.innerHTML = '';
+            
+            if (novels.length === 0) {
+                novelsList.innerHTML = `
+                    <div class="book-list-item" style="justify-content: center; color: var(--gray);">
+                        <i class="fas fa-book-open"></i> কোন উপন্যাস পাওয়া যায়নি
+                    </div>
+                `;
+            } else {
+                novels.forEach(book => {
+                    const listItem = createBookListItem(book);
+                    novelsList.appendChild(listItem);
+                });
+            }
+            
+            // ইসলামিক বই লোড করুন
+            const islamicBooks = libraryBooks.filter(book => book.category === 'ইসলামিক');
+            islamicCount.textContent = `${islamicBooks.length} বই`;
+            islamicBooksList.innerHTML = '';
+            
+            if (islamicBooks.length === 0) {
+                islamicBooksList.innerHTML = `
+                    <div class="book-list-item" style="justify-content: center; color: var(--gray);">
+                        <i class="fas fa-mosque"></i> কোন ইসলামিক বই পাওয়া যায়নি
+                    </div>
+                `;
+            } else {
+                islamicBooks.forEach(book => {
+                    const listItem = createBookListItem(book);
+                    islamicBooksList.appendChild(listItem);
+                });
+            }
+            
+            // অন্যান্য বই লোড করুন (উপন্যাস ও ইসলামিক ছাড়া বাকি সব)
+            const otherBooks = libraryBooks.filter(book => 
+                book.category !== 'উপন্যাস' && book.category !== 'ইসলামিক'
+            );
+            otherCount.textContent = `${otherBooks.length} বই`;
+            otherBooksList.innerHTML = '';
+            
+            if (otherBooks.length === 0) {
+                otherBooksList.innerHTML = `
+                    <div class="book-list-item" style="justify-content: center; color: var(--gray);">
+                        <i class="fas fa-th-large"></i> কোন বই পাওয়া যায়নি
+                    </div>
+                `;
+            } else {
+                otherBooks.forEach(book => {
+                    const listItem = createBookListItem(book);
+                    otherBooksList.appendChild(listItem);
+                });
+            }
+        }
+        
+        // বই লিস্ট আইটেম তৈরি করুন
+        function createBookListItem(book) {
+            const listItem = document.createElement('div');
+            listItem.className = 'book-list-item';
+            listItem.dataset.id = book.id;
+            
+            const statusText = book.status === 'available' ? 'সুলভ' : 'অসুলভ';
+            const statusClass = book.status === 'available' ? 'status-available' : 'status-unavailable';
+            
+            listItem.innerHTML = `
+                <div class="book-list-info">
+                    <div class="book-list-title">${book.title}</div>
+                    <div class="book-list-author">
+                        <i class="fas fa-user-edit"></i> ${book.author}
+                    </div>
+                </div>
+                <div class="book-list-status ${statusClass}">${statusText}</div>
+            `;
+            
+            // ক্লিক ইভেন্ট যোগ করুন - সম্পাদনা মডাল খুলবে
+            listItem.addEventListener('click', () => {
+                const bookToEdit = libraryBooks.find(b => b.id === book.id);
+                if (bookToEdit) {
+                    openEditModal(bookToEdit);
+                }
+            });
+            
+            return listItem;
+        }
+        
+        // লেখক সিলেক্ট আপডেট করুন
+        function updateAuthorSelect(selectId = 'book-author') {
+            const selectElement = document.getElementById(selectId);
+            if (!selectElement) return;
+            
+            // বর্তমান ভ্যালু সংরক্ষণ করুন
+            const currentValue = selectElement.value;
+            
+            // সিলেক্ট অপশন আপডেট করুন
+            selectElement.innerHTML = '<option value="">লেখক নির্বাচন করুন</option>';
+            
+            authorsList.forEach(author => {
+                const option = document.createElement('option');
+                option.value = author;
+                option.textContent = author;
+                selectElement.appendChild(option);
+            });
+            
+            // পূর্বের ভ্যালু সেট করুন (যদি থাকে)
+            if (currentValue && authorsList.includes(currentValue)) {
+                selectElement.value = currentValue;
+            }
+        }
+        
+        // ক্যাটাগরি সিলেক্ট আপডেট করুন
+        function updateCategorySelect(selectId = 'book-category') {
+            const selectElement = document.getElementById(selectId);
+            if (!selectElement) return;
+            
+            // বর্তমান ভ্যালু সংরক্ষণ করুন
+            const currentValue = selectElement.value;
+            
+            // সিলেক্ট অপশন আপডেট করুন
+            selectElement.innerHTML = '<option value="">ক্যাটাগরি নির্বাচন করুন</option>';
+            
+            categoriesList.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                selectElement.appendChild(option);
+            });
+            
+            // পূর্বের ভ্যালু সেট করুন (যদি থাকে)
+            if (currentValue && categoriesList.includes(currentValue)) {
+                selectElement.value = currentValue;
+            }
+        }
+        
+        // সমগ্র লেখক সিলেক্ট আপডেট করুন
+        function updateCollectionAuthorSelect() {
+            collectionAuthorSelect.innerHTML = '<option value="">লেখক নির্বাচন করুন</option>';
+            
+            // শুধু সেই লেখকদের দেখান যাদের বই আছে
+            const authorsWithBooks = [...new Set(libraryBooks.map(book => book.author))];
+            authorsWithBooks.forEach(author => {
+                const option = document.createElement('option');
+                option.value = author;
+                option.textContent = author;
+                collectionAuthorSelect.appendChild(option);
+            });
+        }
+        
+        // লেখক লিস্ট লোড করুন
+        function loadAuthorsList() {
+            authorsListContainer.innerHTML = '';
+            
+            if (authorsList.length === 0) {
+                authorsListContainer.innerHTML = `
+                    <div style="text-align: center; color: var(--gray); padding: 20px;">
+                        <i class="fas fa-user-edit"></i> কোন লেখক নেই
+                    </div>
+                `;
+                return;
+            }
+            
+            authorsList.forEach(author => {
+                // লেখকের বই গণনা করুন
+                const bookCount = libraryBooks.filter(book => book.author === author).length;
+                
+                const item = document.createElement('div');
+                item.className = 'manage-item';
+                item.innerHTML = `
+                    <div class="manage-item-name">${author}</div>
+                    <div class="manage-item-count">${bookCount} বই</div>
+                `;
+                
+                authorsListContainer.appendChild(item);
+            });
+        }
+        
+        // ক্যাটাগরি লিস্ট লোড করুন
+        function loadCategoriesList() {
+            categoriesListContainer.innerHTML = '';
+            
+            if (categoriesList.length === 0) {
+                categoriesListContainer.innerHTML = `
+                    <div style="text-align: center; color: var(--gray); padding: 20px;">
+                        <i class="fas fa-tags"></i> কোন ক্যাটাগরি নেই
+                    </div>
+                `;
+                return;
+            }
+            
+            categoriesList.forEach(category => {
+                // ক্যাটাগরির বই গণনা করুন
+                const bookCount = libraryBooks.filter(book => book.category === category).length;
+                
+                const item = document.createElement('div');
+                item.className = 'manage-item';
+                item.innerHTML = `
+                    <div class="manage-item-name">${category}</div>
+                    <div class="manage-item-count">${bookCount} বই</div>
+                `;
+                
+                categoriesListContainer.appendChild(item);
+            });
+        }
+        
+        // ফিল্টার আপডেট করুন
+        function updateFilters() {
+            // ক্যাটাগরি ফিল্টার আপডেট করুন
+            filterCategory.innerHTML = '<option value="">সকল ক্যাটাগরি</option>';
+            categoriesList.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                filterCategory.appendChild(option);
+            });
+            
+            // লেখক ফিল্টার আপডেট করুন
+            filterAuthor.innerHTML = '<option value="">সকল লেখক</option>';
+            authorsList.forEach(author => {
+                const option = document.createElement('option');
+                option.value = author;
+                option.textContent = author;
+                filterAuthor.appendChild(option);
+            });
+        }
+        
+        // ফিল্টার প্রয়োগ করুন
+        function applyFilters() {
+            let filteredBooks = [...libraryBooks];
+            
+            // ক্যাটাগরি ফিল্টার
+            const selectedCategory = filterCategory.value;
+            if (selectedCategory) {
+                filteredBooks = filteredBooks.filter(book => book.category === selectedCategory);
+            }
+            
+            // লেখক ফিল্টার
+            const selectedAuthor = filterAuthor.value;
+            if (selectedAuthor) {
+                filteredBooks = filteredBooks.filter(book => book.author === selectedAuthor);
+            }
+            
+            // অবস্থা ফিল্টার
+            const selectedStatus = filterStatus.value;
+            if (selectedStatus) {
+                filteredBooks = filteredBooks.filter(book => book.status === selectedStatus);
+            }
+            
+            // সার্চ ফিল্টার
+            const searchTerm = searchBook.value.toLowerCase();
+            if (searchTerm) {
+                filteredBooks = filteredBooks.filter(book => 
+                    book.title.toLowerCase().includes(searchTerm) || 
+                    book.author.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            loadAllBooks(filteredBooks);
+        }
+        
+        // সংরক্ষিত সমগ্র লোড করুন
+        function loadCollections() {
+            savedCollectionsContainer.innerHTML = '';
+            
+            if (collectionsList.length === 0) {
+                savedCollectionsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+                        <h3>কোন সমগ্র নেই</h3>
+                        <p>এখনও কোন লেখক সমগ্র তৈরি করা হয়নি</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            collectionsList.forEach(collection => {
+                const collectionCard = document.createElement('div');
+                collectionCard.className = 'books-list author-collection';
+                collectionCard.style.marginBottom = '20px';
+                
+                // লেখকের বইগুলো পান
+                const authorBooks = libraryBooks.filter(book => book.author === collection.author);
+                
+                collectionCard.innerHTML = `
+                    <div class="books-list-header">
+                        <i class="fas fa-user-edit"></i> ${collection.name}
+                        <span style="margin-left: auto; font-size: 0.9rem; opacity: 0.9;">${new Date(collection.createdAt).toLocaleDateString('bn-BD')}</span>
+                    </div>
+                    <div class="books-list-content">
+                        <div class="book-list-item" style="font-weight: 600; background-color: #f8f9fa;">
+                            <div>লেখক: ${collection.author}</div>
+                            <div>মোট বই: ${collection.bookCount}</div>
+                        </div>
+                        ${collection.categories && collection.categories.length > 0 ? `
+                            <div class="book-list-item" style="padding-bottom: 10px;">
+                                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                                    ${collection.categories.map(cat => `<span class="category-chip">${cat}</span>`).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                        ${authorBooks.slice(0, 5).map(book => `
+                            <div class="book-list-item">
+                                <div class="book-list-info">
+                                    <div class="book-list-title">${book.title}</div>
+                                    <div class="book-list-author">
+                                        <i class="fas fa-tag"></i> ${book.category}
+                                    </div>
+                                </div>
+                                <div class="book-list-status ${book.status === 'available' ? 'status-available' : 'status-unavailable'}">
+                                    ${book.status === 'available' ? 'সুলভ' : 'অসুলভ'}
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${authorBooks.length > 5 ? `
+                            <div class="book-list-item" style="justify-content: center; color: var(--primary); font-weight: 600;">
+                                এবং আরও ${authorBooks.length - 5} বই...
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                savedCollectionsContainer.appendChild(collectionCard);
+            });
+        }
+    </script>
+</body>
+</html>

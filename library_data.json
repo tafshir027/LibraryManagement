@@ -1,0 +1,722 @@
+[
+  {
+    "id": 1,
+    "title": "পদ্মা নদীর মাঝি",
+    "author": "মানিক বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": "9789840411567",
+    "year": 1936,
+    "status": "available",
+    "description": "বাংলা সাহিত্যের একটি কালজয়ী উপন্যাস যেটি পদ্মা নদীর মাঝিদের জীবন সংগ্রামের গল্প বলে।"
+  },
+  {
+    "id": 2,
+    "title": "মৃত্যুক্ষুধা",
+    "author": "কাজী নজরুল ইসলাম",
+    "category": "উপন্যাস",
+    "isbn": "9844580475",
+    "year": 1930,
+    "status": "unavailable",
+    "description": "নজরুল ইসলামের একটি সামাজিক উপন্যাস যা তৎকালীন সমাজের বাস্তবতা চিত্রিত করে।"
+  },
+  {
+    "id": 3,
+    "title": "হাজার বছর ধরে",
+    "author": "জহির রায়হান",
+    "category": "উপন্যাস",
+    "isbn": "9789840411352",
+    "year": 1964,
+    "status": "available",
+    "description": "বাংলাদেশের গ্রামীণ সমাজের রূপান্তরের গল্প এই উপন্যাসে বর্ণিত হয়েছে।"
+  },
+  {
+    "id": 4,
+    "title": "লালসালু",
+    "author": "সৈয়দ ওয়ালীউল্লাহ",
+    "category": "উপন্যাস",
+    "isbn": "9844581331",
+    "year": 1948,
+    "status": "unavailable",
+    "description": "একটি গ্রাম্য সমাজের কুসংস্কার ও সামাজিক সমস্যার চিত্রায়ন।"
+  },
+  {
+    "id": 5,
+    "title": "কৃষ্ণপক্ষ",
+    "author": "সুনীল গঙ্গোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": "9788171679645",
+    "year": 1996,
+    "status": "available",
+    "description": "সুনীল গঙ্গোপাধ্যায়ের একটি জনপ্রিয় উপন্যাস।"
+  },
+  {
+    "id": 6,
+    "title": "ফিকহুস সুন্নাহ",
+    "author": "সাইয়েদ সাবিক",
+    "category": "ইসলামিক",
+    "isbn": "9789848390160",
+    "year": 2009,
+    "status": "available",
+    "description": "ফিকহ সংক্রান্ত একটি বিখ্যাত বই যা সুন্নাহ ভিত্তিক ফিকহ আলোচনা করে।"
+  },
+  {
+    "id": 7,
+    "title": "রিয়াযুস স্বা-লিহীন",
+    "author": "ইমাম নববী",
+    "category": "ইসলামিক",
+    "isbn": "9789848390177",
+    "year": 2010,
+    "status": "available",
+    "description": "হাদীস সংকলনের একটি গুরুত্বপূর্ণ বই যা ইসলামী জীবনের বিভিন্ন দিক আলোচনা করে।"
+  },
+  {
+    "id": 8,
+    "title": "আর রাহীকুল মাখতূম",
+    "author": "সফিউর রহমান মোবারকপুরী",
+    "category": "ইসলামিক",
+    "isbn": "9789848390184",
+    "year": 2011,
+    "status": "unavailable",
+    "description": "নবী মুহাম্মদ (সা.)-এর জীবনী সংক্রান্ত একটি বিখ্যাত বই।"
+  },
+  {
+    "id": 9,
+    "title": "সোনালী কাবিন",
+    "author": "আল মাহমুদ",
+    "category": "কবিতা",
+    "isbn": "9847009301264",
+    "year": 1973,
+    "status": "available",
+    "description": "আল মাহমুদের একটি বিখ্যাত কাব্যগ্রন্থ যা বাংলা কবিতায় নতুন মাত্রা যুক্ত করে।"
+  },
+  {
+    "id": 10,
+    "title": "বাঙ্গালীর ইতিহাস",
+    "author": "নীহাররঞ্জন রায়",
+    "category": "ইতিহাস",
+    "isbn": "8177562413",
+    "year": 1949,
+    "status": "available",
+    "description": "বাঙ্গালী জাতির ইতিহাস নিয়ে রচিত একটি প্রামাণ্য গ্রন্থ।"
+  },
+  {
+    "id": 11,
+    "title": "আমি বিজ্ঞানের কথা বলছি",
+    "author": "জগদীশ চন্দ্র বসু",
+    "category": "বিজ্ঞান",
+    "isbn": "817756209X",
+    "year": 1915,
+    "status": "available",
+    "description": "বিজ্ঞান বিষয়ক প্রবন্ধ সংকলন যা সাধারণ মানুষের জন্য লেখা।"
+  },
+  {
+    "id": 13,
+    "title": "দূর্গেশনন্দিনী ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 14,
+    "title": "কপালকুন্ডলা ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 15,
+    "title": "মৃণালিনী ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 16,
+    "title": "বিষবৃক্ষ ",
+    "author": "",
+    "category": "",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 17,
+    "title": "ইন্দিরা ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 18,
+    "title": "যুগলাঙ্গুরীয় ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 19,
+    "title": "চন্দ্রশেখর ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 20,
+    "title": "রাধারাণী ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 21,
+    "title": "রজনী ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 22,
+    "title": "কৃষ্ণকান্তের উইল ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 23,
+    "title": "রাজসিংহ ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 24,
+    "title": "আনন্দমঠ ",
+    "author": "",
+    "category": "",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 25,
+    "title": "দেবী চৌধুরাণী ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 26,
+    "title": "সীতারাম ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 27,
+    "title": "রাজমোহন ওয়াইফ ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 28,
+    "title": "বিষবৃক্ষ ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 29,
+    "title": "আনন্দমঠ ",
+    "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 30,
+    "title": "চাঁদের পাহাড় ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 31,
+    "title": "ইছামতী ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 32,
+    "title": "আদর্শ হিন্দু হোটেল ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 33,
+    "title": "আরণ্যক ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 34,
+    "title": "আম আটির ভেপু ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 35,
+    "title": "হিরা মানিক জ্বলে ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 36,
+    "title": "আশুনি সংকেত ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 37,
+    "title": "দুই বাড়ি ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 38,
+    "title": "পথের পাচালী ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 39,
+    "title": "অপরাজিত ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 40,
+    "title": "মরণের ডঙ্কা বাজে ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 41,
+    "title": "অনুবর্তন ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 42,
+    "title": "দৃষ্টিপ্রদীপ ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 43,
+    "title": "দেবযান ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 44,
+    "title": "কেদার রাজা ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 45,
+    "title": "বিপিনের সংসার ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 46,
+    "title": "দম্পতি ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 47,
+    "title": "হে অরন্য কথা কও ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 48,
+    "title": "মিসমিদের কবচ ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 49,
+    "title": "সুন্দরবনে সাত বছর ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 50,
+    "title": "অথৈজল ",
+    "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 51,
+    "title": "করুণা ",
+    "author": "",
+    "category": "",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 52,
+    "title": "বৌ ঠাকুরাণীর হাট ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 53,
+    "title": "রাজর্ষি ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 54,
+    "title": "চোখের বালি ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 56,
+    "title": "নৌকাডুবি ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 57,
+    "title": "প্রজাপতি নিবর্ধন ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 58,
+    "title": "গোরা ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 59,
+    "title": "ঘরে বাইরে ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 60,
+    "title": "চতুরঙ্গ ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 61,
+    "title": "যোগাযোগ ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 62,
+    "title": "শেষের কবিতা ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 63,
+    "title": "দুই বোন ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 64,
+    "title": "মালঞ্চ ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 65,
+    "title": "চার অধ্যায় ",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "category": "উপন্যাস",
+    "isbn": null,
+    "year": null,
+    "status": "unavailable",
+    "description": null
+  },
+  {
+    "id": 66,
+    "title": "তোমাদের জন্য ভালোবাসা ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 67,
+    "title": "তারা তিনজন ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 68,
+    "title": "অন্যভূবন ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 69,
+    "title": "ইরিনা ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 70,
+    "title": "অনন্ত নক্ষত্র বীথি ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 71,
+    "title": "কুহক ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 72,
+    "title": "ফিহা সমীকরণ ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 73,
+    "title": "শূণ্য ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  },
+  {
+    "id": 74,
+    "title": "নি ",
+    "author": "হুমায়ূন আহমেদ",
+    "category": "সাইন্স ফিকশন",
+    "isbn": null,
+    "year": null,
+    "status": "available",
+    "description": null
+  }
+]
